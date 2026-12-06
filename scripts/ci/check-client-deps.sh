@@ -22,7 +22,7 @@ for crate in "${FORBIDDEN[@]}"; do
 done
 
 if [ "$failed" -ne 0 ]; then
-  echo "See 'Architecture' in CLAUDE.md for the crate boundary." >&2
+  echo "See 'Architecture' in AGENTS.md for the crate boundary." >&2
   exit 1
 fi
 echo "jev-client dependency boundary OK ($(wc -l <<<"$deps") crates checked)"

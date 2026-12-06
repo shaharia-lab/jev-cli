@@ -2,7 +2,7 @@
 
 Everything you need to build `jev`, run what CI runs, and get a change ready for review. The
 contribution policy itself is in [CONTRIBUTING.md](../../CONTRIBUTING.md), and
-[CLAUDE.md](../../CLAUDE.md) is the architecture guide that contributors and AI agents both work
+[AGENTS.md](../../AGENTS.md) is the architecture guide that contributors and AI agents both work
 from.
 
 ## Get the toolchain

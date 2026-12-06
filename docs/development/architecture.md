@@ -1,6 +1,6 @@
 # Architecture
 
-The detailed map of the codebase. [CLAUDE.md](../../CLAUDE.md) is the constitution and the short
+The detailed map of the codebase. [AGENTS.md](../../AGENTS.md) is the constitution and the short
 version; this page is where the reasoning lives. Read the section for the area you are about to
 change before you change it.
 

@@ -446,7 +446,7 @@ easier for the next person to find.
 ## 🤝 Contributing
 
 Pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the workflow and the
-quality gates, and [CLAUDE.md](CLAUDE.md) is the architecture guide that contributors and AI
+quality gates, and [AGENTS.md](AGENTS.md) is the architecture guide that contributors and AI
 agents both work from.
 
 ```bash

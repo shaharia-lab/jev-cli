@@ -48,6 +48,6 @@ Read these to work on `jev`.
 | [Threat model](development/threat-model.md) | What is protected, which inputs are untrusted, where each protection lives |
 
 [CONTRIBUTING.md](../CONTRIBUTING.md) is the contribution workflow, and
-[CLAUDE.md](../CLAUDE.md) (to which `AGENTS.md` is a symlink) is the full architecture guide that
+[AGENTS.md](../AGENTS.md) is the full architecture guide that
 contributors and AI agents both work from. Report security problems privately as described in
 [SECURITY.md](../SECURITY.md).

@@ -27,7 +27,6 @@ repos:
       - id: check-json
       - id: check-merge-conflict
       - id: check-case-conflict
-      # AGENTS.md is a symlink to CLAUDE.md; a dangling link would silently drop the guide.
       - id: check-symlinks
       - id: check-executables-have-shebangs
       - id: check-shebang-scripts-are-executable

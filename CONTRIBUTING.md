@@ -3,7 +3,7 @@
 Thanks for helping. `jev` is an unofficial, community-built CLI for TypeSafe AI's Jev model, and
 it aims to be as dependable as the tools it is modelled on (`gh`, `aws`, `gcloud`).
 
-Read [`CLAUDE.md`](CLAUDE.md) first. It is the project guide for people and AI agents alike:
+Read [`AGENTS.md`](AGENTS.md) first. It is the project guide for people and AI agents alike:
 product rules, security rules, architecture and the facts about the API that code must respect.
 
 ## Getting set up

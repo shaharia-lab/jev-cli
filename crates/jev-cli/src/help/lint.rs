@@ -293,7 +293,7 @@ mod tests {
 
         assert!(
             found.is_empty(),
-            "the help standard (CLAUDE.md product rule 1) is not met:\n\n- {}\n",
+            "the help standard (AGENTS.md product rule 1) is not met:\n\n- {}\n",
             found.join("\n- ")
         );
     }
