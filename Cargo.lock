@@ -1077,6 +1077,7 @@ version = "0.2.1"
 dependencies = [
  "anstyle",
  "assert_cmd",
+ "base64 0.22.1",
  "clap",
  "clap_complete",
  "clap_mangen",
@@ -1114,6 +1115,7 @@ dependencies = [
 name = "jev-client"
 version = "0.2.1"
 dependencies = [
+ "base64 0.22.1",
  "fastrand",
  "httpdate",
  "indexmap",
