@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.2](https://github.com/shaharia-lab/jev-cli/compare/v0.2.1...v0.2.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** extract minisign with PowerShell on Windows runners ([#175](https://github.com/shaharia-lab/jev-cli/issues/175)) ([75ebc21](https://github.com/shaharia-lab/jev-cli/commit/75ebc21a340b37651c7625e10d0f06d999e80940))
+* **deps:** bump rustix to 1.1.6 for RUSTSEC-2026-0486 ([#156](https://github.com/shaharia-lab/jev-cli/issues/156)) ([de41a03](https://github.com/shaharia-lab/jev-cli/commit/de41a03897c70bc655a78efd65beb36cb4623753))
+* **deps:** move off yanked serde and vulnerable serde_json in Cargo.lock ([#174](https://github.com/shaharia-lab/jev-cli/issues/174)) ([985653e](https://github.com/shaharia-lab/jev-cli/commit/985653e8bce3f09c1d083104043524bd863f2ca8))
+
 ## [0.2.1](https://github.com/shaharia-lab/jev-cli/compare/v0.2.0...v0.2.1) (2026-10-28)
 
 
