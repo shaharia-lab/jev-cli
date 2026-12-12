@@ -1,50 +1,96 @@
-# Dependency updates twice a month, on the 1st and the 15th: Dependabot has no 14-day interval.
-# Security updates ignore this schedule. Commit prefixes follow Conventional Commits so release
-# tooling and the changelog treat them correctly.
+# Dependabot: patch-only version updates with cooldown, one grouped PR per ecosystem,
+# on the 1st and 15th of each month. Security updates ignore the schedule and patch-only
+# rule and are grouped separately. Commit prefixes follow Conventional Commits.
 version: 2
 updates:
-  - package-ecosystem: cargo
-    directory: /
+  - package-ecosystem: "cargo"
+    directories:
+      - "/"
+      - "/fuzz"
     schedule:
-      interval: cron
+      interval: "cron"
       cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
-      cargo-minor-and-patch:
-        update-types: [minor, patch]
-      # Breaking bumps (including 0.x minors) land together, apart from the safe ones.
-      cargo-major:
-        update-types: [major]
-
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: cron
-      cronjob: "0 6 1,15 * *"
-    commit-message:
-      prefix: "chore(ci)"
-    groups:
-      github-actions:
+      cargo-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      cargo-security:
+        applies-to: security-updates
         patterns: ["*"]
 
-  - package-ecosystem: pre-commit
-    directory: /
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: cron
+      interval: "cron"
       cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 21
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(ci)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      github-actions-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
     commit-message:
       prefix: "chore(hooks)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
-      pre-commit:
+      pre-commit-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      pre-commit-security:
+        applies-to: security-updates
         patterns: ["*"]
 
   # Keeps the pinned development toolchain in rust-toolchain.toml current. The minimum supported
   # version (`rust-version` in Cargo.toml) is a deliberate decision and is never bumped automatically.
-  - package-ecosystem: rust-toolchain
-    directory: /
+  - package-ecosystem: "rust-toolchain"
+    directory: "/"
     schedule:
-      interval: cron
+      interval: "cron"
       cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
     commit-message:
       prefix: "chore(toolchain)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      rust-toolchain-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      rust-toolchain-security:
+        applies-to: security-updates
+        patterns: ["*"]
