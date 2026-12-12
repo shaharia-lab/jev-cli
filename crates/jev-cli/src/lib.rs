@@ -86,7 +86,6 @@ pub fn write_man_pages(directory: &std::path::Path) -> std::io::Result<()> {
 ///
 /// A panic anywhere inside is caught and reported as an internal error with exit code 1, never as
 /// Rust's own exit code 101: the exit codes are a contract.
-#[must_use]
 pub fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args_os()
         .map(|argument| argument.to_string_lossy().into_owned())
