@@ -36,7 +36,9 @@ case $(uname -s) in
       "https://github.com/jedisct1/minisign/releases/download/$MINISIGN_VERSION/minisign-$MINISIGN_VERSION-win64.zip" \
       -o "$zip"
     echo "$MINISIGN_WIN64_SHA256  $zip" | sha256sum --check --quiet
-    unzip -q -o "$zip" -d "$dir"
+    # Git Bash on windows-latest no longer ships unzip; PowerShell is on every Windows runner.
+    pwsh -NoProfile -NonInteractive -Command \
+      "Expand-Archive -Force -LiteralPath '$(cygpath -w "$zip")' -DestinationPath '$(cygpath -w "$dir")'"
     cygpath -w "$dir/minisign-win64/$arch" >> "$GITHUB_PATH"
     export PATH="$dir/minisign-win64/$arch:$PATH"
     ;;
